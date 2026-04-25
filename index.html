@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utah Permit Test Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --border: #e2ddd6;
+    --border-strong: #c8c2b8;
+    --text: #1a1814;
+    --text-muted: #7a756c;
+    --text-faint: #b0aa9f;
+    --accent: #c84b2f;
+    --accent-bg: #fdf1ee;
+    --accent-border: #f0c4b8;
+    --green: #2a7a4b;
+    --green-bg: #eef7f2;
+    --green-border: #b8dfc9;
+    --red: #c0392b;
+    --red-bg: #fdf0ef;
+    --red-border: #f0c0bc;
+    --blue: #2455a4;
+    --blue-bg: #eef2fb;
+    --blue-border: #b8ccf0;
+    --amber: #8a5c00;
+    --amber-bg: #fdf8ee;
+    --amber-border: #e8d4a0;
+    --purple: #5040a0;
+    --purple-bg: #f4f2ff;
+    --purple-border: #c8c0f0;
+    --teal: #1a6b6b;
+    --teal-bg: #eef7f7;
+    --teal-border: #b0d8d8;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .page-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .page-header h1 { font-size: 16px; font-weight: 600; }
+  .page-header p  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  .container { max-width: 680px; margin: 0 auto; padding: 24px 16px; }
+
+  .mode-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; padding: 10px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .mode-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .mode-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .topic-row { margin-bottom: 20px; }
+  .topic-row select {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%237a756c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .topic-row select:focus { outline: none; border-color: var(--accent); }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num   { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; }
+  .stat-label { font-size: 11px; color: var(--text-faint); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .mastery-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .mastery-bar-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .mastery-bar-label span { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--text); }
+  .mastery-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .mastery-fill  { height: 100%; background: var(--green); border-radius: 3px; transition: width 0.4s; }
+
+  .mock-history {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .mock-history-title { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .mock-history-list  { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mock-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .mock-pill-pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .mock-pill-fail { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-border); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .badge-signs   { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+  .badge-rules   { background: var(--blue-bg);   color: var(--blue);   border: 1px solid var(--blue-border); }
+  .badge-safe    { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+  .badge-permits { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+  .badge-alcohol { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+  .badge-share   { background: var(--teal-bg);   color: var(--teal);   border: 1px solid var(--teal-border); }
+
+  .q-meta { font-size: 12px; color: var(--text-faint); margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+  .q-text { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text); margin-bottom: 18px; }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.12s;
+    line-height: 1.4;
+  }
+  .option:hover:not([disabled]) { border-color: var(--border-strong); background: var(--bg); }
+  .option.correct   { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+  .option.incorrect { background: var(--red-bg);   border-color: var(--red-border);   color: var(--red); }
+
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn:hover { border-color: var(--border-strong); background: var(--bg); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-green { background: var(--green); border-color: var(--green); color: white; }
+  .btn-green:hover { opacity: 0.88; }
+
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 16px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+
+  /* Flashcard */
+  .fc-wrap { min-height: 160px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .fc-q    { font-size: 17px; font-weight: 500; line-height: 1.5; }
+  .fc-hint { font-size: 12px; color: var(--text-faint); margin-top: 10px; }
+  .fc-back { padding-top: 14px; border-top: 1px solid var(--border); display: none; }
+  .fc-answer  { font-size: 15px; font-weight: 500; color: var(--green); margin-bottom: 6px; }
+  .fc-explain { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .fc-filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .fc-filter-label { font-size: 12px; color: var(--text-muted); }
+  .toggle-btn {
+    padding: 5px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .toggle-btn.on { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+  /* Score */
+  .score-center { text-align: center; padding: 24px 0; }
+  .score-pct    { font-size: 60px; font-weight: 600; font-family: 'DM Mono', monospace; }
+  .score-pass   { color: var(--green); }
+  .score-fail   { color: var(--red); }
+  .score-sub    { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+  .score-verdict {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+  }
+  .verdict-pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .verdict-fail { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-border); }
+
+  .review-header { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 12px; }
+  .review-item   { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .review-item:last-child { border-bottom: none; }
+  .review-icon   { font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+  .review-q      { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .review-correct{ font-size: 12px; color: var(--green); margin-bottom: 2px; }
+  .review-why    { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .empty-msg { padding: 32px; text-align: center; color: var(--text-muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo">U</div>
+  <div>
+    <h1>Utah Permit Test Prep</h1>
+    <p id="headerSub">2025–2026 Driver Handbook</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="mode-row">
+    <button class="mode-btn active" onclick="setMode('quiz')">Practice Quiz</button>
+    <button class="mode-btn" onclick="setMode('flashcard')">Flashcards</button>
+    <button class="mode-btn" onclick="setMode('mock')">Mock Test (25 Qs)</button>
+  </div>
+
+  <div class="topic-row">
+    <select id="topicSel" onchange="resetSession()">
+      <option value="all">All topics</option>
+      <option value="signs">Road signs &amp; signals</option>
+      <option value="rules">Traffic laws &amp; rules</option>
+      <option value="safe">Safe driving practices</option>
+      <option value="share">Sharing the road</option>
+      <option value="permits">Permits &amp; licensing</option>
+      <option value="alcohol">Alcohol &amp; drugs</option>
+    </select>
+  </div>
+
+  <div id="mainArea"></div>
+</div>
+
+<script>
+// ── Question bank ──────────────────────────────────────────────────────────
+const QB = [
+  // SIGNS (25)
+  {t:'signs',q:'What shape is a STOP sign?',o:['Circle','Diamond','Octagon','Rectangle'],c:2,e:'Stop signs are always red octagons — the only 8-sided sign on the road.'},
+  {t:'signs',q:'A yellow diamond-shaped sign means:',o:['Construction zone ahead','Speed limit change','Warning of a hazard ahead','Railroad crossing'],c:2,e:'Yellow diamond signs are warning signs alerting drivers to upcoming hazards or changes in road conditions.'},
+  {t:'signs',q:'What does a pennant-shaped sign indicate?',o:['School zone ahead','No passing zone','Yield ahead','Merge ahead'],c:1,e:'A pennant-shaped (triangular, pointing right) yellow sign marks the beginning of a no-passing zone.'},
+  {t:'signs',q:'A flashing red traffic light means:',o:['Slow down and proceed','Stop, then go when safe','Yield to traffic','The light is broken — wait'],c:1,e:'A flashing red light is treated like a stop sign — come to a complete stop, then proceed when it is safe.'},
+  {t:'signs',q:'A flashing yellow traffic light means:',o:['Stop completely','Proceed with caution','Yield to all traffic','Prepare to stop'],c:1,e:'A flashing yellow light means slow down and proceed with caution — you do not need to stop.'},
+  {t:'signs',q:'What does an orange sign in a work zone indicate?',o:['Hospital nearby','Construction or road work ahead','Detour route','School zone'],c:1,e:'Orange signs are used exclusively in work zones to warn drivers of workers and changed road conditions.'},
+  {t:'signs',q:'A green traffic light means:',o:['Stop if safe to do so','Yield then go','Proceed if intersection is clear','Speed up to clear intersection'],c:2,e:'Green means go — but you must still check that the intersection is clear before entering.'},
+  {t:'signs',q:'What shape is a yield sign?',o:['Octagon','Pentagon','Inverted triangle','Diamond'],c:2,e:'Yield signs are downward-pointing (inverted) triangles — red and white in color.'},
+  {t:'signs',q:'A solid white line between lanes means:',o:['You may change lanes freely','Changing lanes is discouraged','Oncoming traffic lane','Bicycle lane boundary'],c:1,e:'Solid white lines separate lanes moving in the same direction and discourage lane changes at that point.'},
+  {t:'signs',q:'Yellow center lines on a road separate:',o:['Lanes going the same direction','Bicycle lanes from traffic','Traffic moving in opposite directions','Parking from travel lanes'],c:2,e:'Yellow lines always separate traffic traveling in opposite directions. White lines separate lanes going the same way.'},
+  {t:'signs',q:'A broken yellow center line means:',o:['No passing allowed','Passing is permitted when safe','Divided highway ahead','Two-way left turn lane'],c:1,e:'A broken (dashed) yellow line means you may pass when it is safe to do so and the way is clear.'},
+  {t:'signs',q:'What color are regulatory signs (like speed limits)?',o:['Yellow','Orange','White with black text','Green'],c:2,e:'Regulatory signs are white with black (or red) text and must be obeyed — speed limits, stop, yield, and do not enter.'},
+  {t:'signs',q:'What does a blue sign typically indicate?',o:['Warning of hazard','Speed limit information','Services such as gas, food, or lodging','State route numbers'],c:2,e:'Blue signs indicate motorist services — gas stations, rest areas, hospitals, hotels, and food.'},
+  {t:'signs',q:'What does a brown sign indicate?',o:['Warning','Recreational area or point of interest','Services','School zone'],c:1,e:'Brown signs mark recreational areas, parks, historical sites, and scenic routes.'},
+  {t:'signs',q:'A sign with a red circle and a diagonal red slash through a symbol means:',o:['Warning of that action ahead','That action is required','That action is prohibited','Slow down for that condition'],c:2,e:'A red circle with a diagonal slash is a prohibition sign — the action shown is not allowed (e.g., no left turn, no U-turn).'},
+  {t:'signs',q:'What shape is an advance railroad crossing warning sign?',o:['Diamond','Pentagon','Round/circular','Rectangle'],c:2,e:'Advance railroad crossing warning signs are round (circular) and yellow with a black X and RR.'},
+  {t:'signs',q:'What does a pentagon (5-sided) shaped sign indicate?',o:['No passing zone','School zone ahead','Work zone','Divided highway'],c:1,e:'A pentagon-shaped sign (pointing up) indicates a school zone or school crossing ahead.'},
+  {t:'signs',q:'A double solid yellow center line means:',o:['No passing in either direction','Passing allowed from both sides','Two-way left turn lane','Divided highway ahead'],c:0,e:'Double solid yellow lines mean no passing is allowed from either direction.'},
+  {t:'signs',q:'What does a TWO WAY TRAFFIC sign warn you about?',o:['The road splits into two lanes','You are entering a section with oncoming traffic','Speed is limited to 2-lane road speeds','The road narrows'],c:1,e:'A TWO WAY TRAFFIC sign warns that you are entering (or continuing on) a two-way road with oncoming traffic.'},
+  {t:'signs',q:'What do white pavement markings indicate?',o:['Opposite direction traffic','Same direction lanes, road edges, crosswalks, stop lines','Railroad crossings only','Bicycle lanes only'],c:1,e:'White pavement markings separate lanes going the same direction, mark road edges, crosswalks, and stop lines.'},
+  {t:'signs',q:'A sign showing a truck on a sloped surface means:',o:['Truck route ahead','Steep hill — trucks use lower gear','No trucks allowed','Weight limit ahead'],c:1,e:'A sign showing a truck on a slope warns of a steep grade. Trucks must use lower gears; all drivers should reduce speed.'},
+  {t:'signs',q:'Arrow pavement markings in a turn lane mean:',o:['You may turn or go straight','You must move in the direction shown','You are in a passing zone','Speed limit increases'],c:1,e:'Arrow markings in a dedicated turn lane mean you MUST turn in the direction shown — you cannot go straight.'},
+  {t:'signs',q:'What does a KEEP RIGHT sign tell you?',o:['Move to the right lane only','Pass to the right of an island or obstacle','Exit is on the right','All lanes merge right'],c:1,e:'Keep Right means stay to the right of a dividing island, median, or obstruction in the road.'},
+  {t:'signs',q:'What color are guide and directional signs on most highways?',o:['White','Yellow','Green','Blue'],c:2,e:'Green signs are used for directional and distance information on highways and roads.'},
+  {t:'signs',q:'A solid yellow line on YOUR side of the center line means:',o:['Pass only if it is clear','No passing allowed from your side','Two-way left turn lane','Reduced speed zone'],c:1,e:'A solid yellow line on your side means no passing. You must stay in your lane.'},
+
+  // RULES (30)
+  {t:'rules',q:'What is the default speed limit in a Utah residential area unless otherwise posted?',o:['15 mph','20 mph','25 mph','30 mph'],c:2,e:'The default speed limit in residential and urban districts in Utah is 25 mph unless another limit is posted.'},
+  {t:'rules',q:'How many seconds before turning or changing lanes must you signal?',o:['At least 1 second','At least 2 seconds','At least 3 seconds','Only on highways'],c:1,e:'Utah law requires signaling at least 2 seconds before turning or changing lanes so other drivers have time to react.'},
+  {t:'rules',q:'What is the minimum following distance behind the car ahead?',o:['1 second','2 seconds','3 seconds','4 seconds'],c:2,e:'Use the 3-second rule as your minimum following distance. In poor conditions, increase it to 4–6 seconds.'},
+  {t:'rules',q:'When approaching a school bus with flashing red lights, you must:',o:['Slow to 15 mph','Pass carefully on the left','Stop completely — do not pass','Honk and proceed slowly'],c:2,e:'You must stop for a school bus displaying flashing red lights and must not pass until the lights stop and the bus moves.'},
+  {t:'rules',q:'When an emergency vehicle with lights/sirens approaches, you should:',o:['Speed up to clear the road','Stop where you are immediately','Pull to the right and stop','Stay in your lane and slow down'],c:2,e:'Pull to the right edge of the road and stop until the emergency vehicle has passed. Do not block intersections.'},
+  {t:'rules',q:'How far from railroad tracks must you stop when lights are flashing?',o:['5 feet','10 feet','15 feet','25 feet'],c:2,e:'Stop at least 15 feet from the nearest rail when crossing signals are activated or a train is approaching.'},
+  {t:'rules',q:'Which lane is used for passing on a freeway?',o:['Any lane','Right lane only','Left lane','Center lane only'],c:2,e:'The left lane is used for passing. After passing, return to the right lane.'},
+  {t:'rules',q:'What direction does traffic flow in a Utah roundabout?',o:['Clockwise','Counterclockwise','Either direction','Alternating by time of day'],c:1,e:'Roundabouts in Utah flow counterclockwise. Yield to traffic already in the roundabout before entering.'},
+  {t:'rules',q:'When two vehicles arrive at a 4-way stop at the same time, who goes first?',o:['The larger vehicle','The vehicle on the left','The vehicle on the right','Either — wave each other through'],c:2,e:'At a 4-way stop, if two cars arrive simultaneously, the vehicle on the right has the right-of-way.'},
+  {t:'rules',q:'Fines in highway work zones are:',o:['The same as normal','Reduced if workers not present','Doubled','Only enforced for trucks'],c:2,e:'Fines for traffic violations in Utah highway work zones are doubled, whether or not workers are present.'},
+  {t:'rules',q:'On a two-lane road, when may you legally pass another vehicle?',o:['Anytime if the road is clear','Only in a no-passing zone','When there is a broken yellow line on your side and it is safe','Only at speeds under 45 mph'],c:2,e:'You may pass when the center line on your side is broken (dashed) yellow and conditions are safe.'},
+  {t:'rules',q:'How far from a fire hydrant must you park?',o:['5 feet','10 feet','15 feet','20 feet'],c:2,e:'Utah law requires parking at least 15 feet away from a fire hydrant to ensure emergency access.'},
+  {t:'rules',q:'Is a right turn on red legal in Utah?',o:['Never','Always without stopping','After a complete stop, if the way is clear','Only when a sign permits it'],c:2,e:'Right turn on red is permitted after a complete stop and yielding to all pedestrians and traffic, unless a sign prohibits it.'},
+  {t:'rules',q:'What is the speed limit in a school zone while children are present?',o:['15 mph','20 mph','25 mph','30 mph'],c:1,e:'The speed limit in a Utah school zone when children are present is 20 mph unless otherwise posted.'},
+  {t:'rules',q:'When may you make a U-turn in Utah?',o:['Anytime it is safe','Never on any road','When no sign prohibits it and it can be done safely','Only on residential streets'],c:2,e:'U-turns are legal in Utah when no sign prohibits them and they can be made safely without interfering with traffic.'},
+  {t:'rules',q:'How close to a crosswalk may you park?',o:['5 feet','15 feet','20 feet','25 feet'],c:2,e:'You may not park within 20 feet of a crosswalk at an intersection, to preserve pedestrian visibility and access.'},
+  {t:'rules',q:'When approaching an intersection with a green light, you should:',o:['Accelerate to get through quickly','Proceed at current speed without checking','Check for cross traffic and proceed if clear','Slow to 15 mph'],c:2,e:'Even with a green light, check that the intersection is clear. Drivers may be running red lights or blocking the box.'},
+  {t:'rules',q:'Who has the right of way at an uncontrolled T-intersection?',o:['The driver on the terminating road','The driver on the through road','Whoever arrives first','The driver turning right'],c:1,e:'At a T-intersection, the driver on the through (continuing) road has the right of way over the driver on the road that ends.'},
+  {t:'rules',q:'What is the maximum speed limit on Utah rural interstate highways unless otherwise posted?',o:['65 mph','70 mph','75 mph','80 mph'],c:3,e:'Utah rural interstate highways have a maximum speed limit of 80 mph unless otherwise posted. Urban sections may be lower.'},
+  {t:'rules',q:'When parking uphill next to a curb, turn your wheels:',o:['Into the curb (right)','Away from the curb (left)','Straight','It does not matter'],c:1,e:'Parking uphill with a curb: turn wheels away from the curb (left). If the brake fails, the car rolls into the curb, not into traffic.'},
+  {t:'rules',q:'When parking downhill, turn your wheels:',o:['Away from the curb','Into the curb or toward the road edge','Straight','It does not matter'],c:1,e:'Parking downhill: turn wheels toward the curb (or road edge) so the car rolls into the curb if the brake fails.'},
+  {t:'rules',q:'How far before a turn must you signal in a city or residential area?',o:['25 feet','50 feet','100 feet','150 feet'],c:2,e:'Signal at least 100 feet before turning in a city or residential area, and at least 300 feet on a highway.'},
+  {t:'rules',q:'When may you pass a vehicle on the right?',o:['Never','When the vehicle ahead is turning left and there is room on the right','Anytime you want on a multi-lane road','Only on one-way streets'],c:1,e:'If a vehicle is turning left and there is enough room on the right, you may pass it on the right using the right lane or shoulder.'},
+  {t:'rules',q:'Which vehicles must stop at ALL railroad crossings regardless of signals?',o:['Only passenger vehicles','Buses carrying passengers and hazardous material vehicles','All vehicles over 5 tons','Only commercial trucks'],c:1,e:'Buses with passengers and vehicles transporting hazardous materials must stop at all railroad crossings, even if no signals are active.'},
+  {t:'rules',q:'When must you dim your high beams for oncoming traffic?',o:['500 feet before meeting an oncoming vehicle','200 feet','100 feet','Only in fog'],c:0,e:'Dim high beams at least 500 feet before meeting an oncoming vehicle, and at least 300 feet when following another vehicle.'},
+  {t:'rules',q:'Utah requires all vehicle occupants to:',o:['Only the driver wear a seat belt','Only front seat passengers wear seat belts','All occupants in all seats wear seat belts','Only passengers under 16 wear seat belts'],c:2,e:'Utah law requires ALL occupants — driver and all passengers — to wear seat belts regardless of seating position.'},
+  {t:'rules',q:'What does "right of way" mean?',o:['The right to drive faster','The legal right to proceed first in a traffic situation','Permission to ignore signs','The lane closest to the right curb'],c:1,e:'Right of way is the legal right to proceed first. You can yield your right of way but never demand it of others.'},
+  {t:'rules',q:'How far from a railroad crossing may you NOT park?',o:['25 feet','50 feet','75 feet','100 feet'],c:1,e:'Never park within 50 feet of a railroad crossing to keep the area clear and maintain visibility.'},
+  {t:'rules',q:'When entering a freeway, you should:',o:['Stop on the on-ramp and wait for a gap','Accelerate to freeway speed on the on-ramp and merge smoothly','Merge at whatever speed you reach','Flash lights to signal other drivers'],c:1,e:'Use the on-ramp to reach freeway speed, then merge smoothly. Stopping on an on-ramp is dangerous.'},
+  {t:'rules',q:'What is the "Move Over" law?',o:['Merge left on all highways','Change lanes or slow down when passing emergency or disabled vehicles on the shoulder','Always keep right unless passing','Yield the right lane to trucks'],c:1,e:'When approaching emergency vehicles, tow trucks, or utility vehicles on the shoulder with lights flashing, move over one lane or slow to a safe speed.'},
+
+  // SAFE DRIVING (27)
+  {t:'safe',q:'What are "blind spots"?',o:['Areas covered by mirrors','Areas the driver cannot see with mirrors','Areas only visible in rain','The area behind the rear bumper'],c:1,e:'Blind spots are areas around your vehicle that cannot be seen in mirrors. Always do a head check before changing lanes.'},
+  {t:'safe',q:'What is a "head check" when driving?',o:['Checking your rearview mirror','Looking at GPS before moving','Turning your head to check blind spots','Checking headlight function'],c:2,e:'A head check means physically turning your head to look over your shoulder to check blind spots that mirrors cannot show.'},
+  {t:'safe',q:'The #1 crash cause for Utah teen drivers (ages 15–19) is:',o:['Speeding','Running red lights','Failing to keep in proper lane','Distracted driving'],c:2,e:'According to Utah statistics, "Failed to Keep in Proper Lane" is the top crash cause for teen drivers at 23%.'},
+  {t:'safe',q:'What should you do if you feel drowsy while driving?',o:['Open the window and keep going','Turn up the music and continue','Pull over and rest or switch drivers','Drink coffee and keep driving'],c:2,e:'Fatigued driving is dangerous. The only real solution is to stop, rest, or let someone else drive.'},
+  {t:'safe',q:'When driving in heavy rain, you should:',o:['Speed up to get through it faster','Use hazard lights at all times','Reduce speed and increase following distance','Turn on high beams'],c:2,e:'Wet roads reduce traction and visibility. Slow down and add following distance. High beams reflect off rain and reduce visibility.'},
+  {t:'safe',q:'What is careless driving under Utah law?',o:['Any traffic violation','Driving 10+ mph over the limit','Two or more moving violations during one continuous drive, or being distracted by non-driving activities','Driving without insurance'],c:2,e:'Utah defines careless driving as committing two or more moving violations during one continuous period of driving, or being distracted by non-driving activities.'},
+  {t:'safe',q:'If your vehicle starts to skid, you should:',o:['Brake hard and steer straight','Accelerate out of the skid','Steer in the direction you want to go and ease off the gas','Turn the wheel sharply opposite the skid'],c:2,e:'If skidding, ease off the accelerator and steer gently toward where you want to go. Avoid hard braking.'},
+  {t:'safe',q:'When passing another vehicle, return to your lane when:',o:['You are even with the other car','You can see the passed vehicle in your rearview mirror','The other driver waves you in','You feel comfortable'],c:1,e:'Only return to your lane after you can see the passed vehicle in your rearview mirror, ensuring you have clearance.'},
+  {t:'safe',q:'Using a handheld cell phone while driving in Utah is:',o:['Legal if at a red light','Only illegal for drivers under 18','Illegal for all drivers — hands-free only','Legal if hands-free is available'],c:2,e:'Utah bans handheld wireless device use for ALL drivers while operating a vehicle. Only hands-free use is permitted.'},
+  {t:'safe',q:'When are headlights required in Utah?',o:['Only at night','Sunset to sunrise and when visibility is under 500 feet or wipers are required','Only in rain or snow','Anytime it is cloudy'],c:1,e:'Headlights are required from sunset to sunrise and any time weather conditions require use of windshield wipers.'},
+  {t:'safe',q:'If your brakes fail while driving, you should:',o:['Turn off the engine immediately','Pump the brakes, downshift, and use the parking brake gradually','Swerve off the road at full speed','Open the car door to slow down'],c:1,e:'Pump the brakes rapidly to build pressure, downshift to lower gears, and apply the parking brake gradually to stop.'},
+  {t:'safe',q:'What is hydroplaning?',o:['Skidding on ice','When tires lose contact with the road due to a layer of water','Braking too hard on wet pavement','Turning too fast in the rain'],c:1,e:'Hydroplaning occurs when tires ride on top of a layer of water and lose contact with the road. Reduce speed in rain to prevent it.'},
+  {t:'safe',q:'What should you do if you start to hydroplane?',o:['Brake hard immediately','Steer sharply to one side','Ease off the gas and hold the wheel straight','Accelerate to push through the water'],c:2,e:'If hydroplaning, gently ease off the accelerator — do not brake hard or steer sharply. Let the car slow and regain traction.'},
+  {t:'safe',q:'What is "black ice"?',o:['Dark asphalt that absorbs heat','A thin, nearly invisible layer of ice on the road','Ice that forms only at night','Ice mixed with road debris'],c:1,e:'Black ice is a thin, transparent layer of ice that is nearly invisible. It often forms when temperatures drop near freezing on wet pavement.'},
+  {t:'safe',q:'What is the "space cushion" concept?',o:['Gap between your car and the curb when parked','Maintaining safe distance on all sides of your vehicle','The area covered by your car insurance','Distance needed to open your car door'],c:1,e:'A space cushion is a buffer of space on all sides of your vehicle — front, rear, and both sides — giving you room to react.'},
+  {t:'safe',q:'How far ahead should you scan the road?',o:['Focus tightly on the car immediately ahead','Look 12–15 seconds ahead (about 1/4 mile at highway speed)','Watch your mirrors constantly','Focus on the center line'],c:1,e:'Scan 12–15 seconds ahead of your vehicle to spot hazards early and have time to react.'},
+  {t:'safe',q:'The safest way to back out of a parking space is:',o:['Back out quickly to minimize time in reverse','Check mirrors only','Walk around the vehicle first, then back slowly while checking all directions','Honk to alert pedestrians, then back out'],c:2,e:'Before backing, physically walk around the car to check for obstacles or children. Then back slowly while checking mirrors and looking.'},
+  {t:'safe',q:'What does "overdriving your headlights" mean?',o:['Using headlights in daylight','Driving faster than your headlights can illuminate stopping distance','Using high beams incorrectly','Leaving headlights on when parked'],c:1,e:'Overdriving your headlights means driving fast enough that you cannot stop within the distance your headlights illuminate — dangerous at night.'},
+  {t:'safe',q:'When should you use hazard lights?',o:['When driving slowly in traffic','Anytime it is raining','When your vehicle is stopped or creating a hazard','Whenever visibility is reduced'],c:2,e:'Hazard lights are for stopped vehicles or genuine emergencies. Using them while moving in rain can confuse other drivers about your direction.'},
+  {t:'safe',q:'What should you do if a tire blows out while driving?',o:['Brake hard and steer to the shoulder','Accelerate briefly, then coast','Hold the wheel firmly, ease off the gas, and brake gently','Immediately turn off the engine'],c:2,e:'Hold the wheel firmly, ease off the accelerator, and apply gentle brake pressure. Braking hard during a blowout can cause a spin.'},
+  {t:'safe',q:'At 60 mph, total stopping distance is approximately:',o:['Under 100 feet','About 150 feet','About 270 feet — nearly a football field','Exactly 2 seconds'],c:2,e:'At 60 mph, reaction time plus braking adds up to roughly 270 feet. This surprises most new drivers.'},
+  {t:'safe',q:'What is "target fixation" while driving?',o:['Looking at your GPS destination','Focusing on a hazard so intently you steer toward it','Keeping eyes on the car ahead','Checking mirrors frequently'],c:1,e:'Target fixation is when you focus so intently on a hazard that you unintentionally steer toward it. Look where you want to go, not at the obstacle.'},
+  {t:'safe',q:'The recommended hand position on the steering wheel is:',o:['10 and 2 o\'clock','12 o\'clock with one hand','9 and 3 o\'clock','8 and 4 o\'clock'],c:2,e:'Modern instruction recommends 9 and 3 for better airbag safety. The older 10-and-2 can direct the airbag toward your arms in a crash.'},
+  {t:'safe',q:'When is hands-free phone use allowed while driving in Utah?',o:['At red lights only','Never — all phone use is banned','Hands-free (Bluetooth, mounted) is allowed; holding the phone is not','With an earpiece at all times'],c:2,e:'Utah allows hands-free phone use. You may not hold the phone in your hand while driving — this applies to all drivers.'},
+  {t:'safe',q:'Why is speed so dangerous in crashes?',o:['Faster cars are harder to steer','Speed has little effect on crash severity','Crash force increases with the square of speed','Only speed over 80 mph is dangerous'],c:2,e:'Doubling your speed quadruples crash force. Even small speed increases dramatically raise injury risk.'},
+  {t:'safe',q:'When following a large truck, you should:',o:['Follow closely so you can draft behind it','Increase following distance — trucks have large blind spots and long stopping distances','Match the truck\'s speed exactly','Stay in the left lane beside it'],c:1,e:'Trucks have large blind spots and need much more stopping distance. Stay back further than you would behind a car.'},
+  {t:'safe',q:'What should you do when driving into bright sun glare?',o:['Speed up to get through it faster','Turn on high beams','Slow down, use the sun visor, and increase following distance','Pull over and wait'],c:2,e:'Sun glare reduces your ability to see hazards. Slow down, use your visor and sunglasses, and increase following distance.'},
+
+  // SHARING THE ROAD (15)
+  {t:'share',q:'When passing a bicyclist on a road, how much space must you give?',o:['1 foot','2 feet','3 feet','5 feet'],c:2,e:'Utah law requires drivers to give at least 3 feet of clearance when passing a bicyclist. Slow down and wait for a safe gap.'},
+  {t:'share',q:'Bicyclists on public roads in Utah:',o:['Must use the sidewalk','Have the same rights and duties as vehicle drivers','May ignore traffic signals','Must stay in bike lanes at all times'],c:1,e:'Bicyclists have the same rights and responsibilities as motor vehicle operators on Utah roads.'},
+  {t:'share',q:'The biggest danger when driving near large trucks is:',o:['Trucks speed more than cars','Trucks have large blind spots on all four sides','Trucks always have the right of way','Truck drivers are less experienced'],c:1,e:'Trucks have large blind spots on all four sides — especially directly behind and alongside. If you can\'t see the mirrors, the driver can\'t see you.'},
+  {t:'share',q:'When a truck is turning right at an intersection, you should:',o:['Pass it on the right quickly','Stay back — trucks may swing wide left before turning right','Pull alongside to help them see you','Honk to signal your presence'],c:1,e:'Large trucks often swing left before turning right. Never try to squeeze past a turning truck on the right side.'},
+  {t:'share',q:'A motorcyclist is entitled to:',o:['Half a lane','A full lane — same as a car','Only designated bike lanes','The right shoulder'],c:1,e:'A motorcyclist is entitled to the full width of a traffic lane. Never try to share a lane with a motorcycle.'},
+  {t:'share',q:'Why should you increase following distance behind a motorcycle?',o:['Motorcycles are slower than cars','Motorcycles can stop much faster than cars — you need extra reaction time','Motorcycles drift unexpectedly','Motorcycles must ride at the rear of traffic'],c:1,e:'Motorcycles can stop very quickly. Maintain at least a 3–4 second following distance to give yourself enough time to react.'},
+  {t:'share',q:'Before opening your car door when parked, you should:',o:['Only check the rearview mirror','Check mirrors and physically look back for cyclists and pedestrians','Open quickly — looking is not required','Only check in residential areas'],c:1,e:'Before opening your door, check mirrors and look back for cyclists. "Dooring" a cyclist is dangerous and the driver is liable.'},
+  {t:'share',q:'At a crosswalk, you must yield to pedestrians:',o:['Only when they are in your lane','Only at marked crosswalks with signs','Whenever they are in or entering the crosswalk','Only at signalized intersections'],c:2,e:'Yield to pedestrians at both marked and unmarked crosswalks whenever they are in or clearly entering the crosswalk.'},
+  {t:'share',q:'On a DIVIDED highway, must you stop for a school bus with flashing red lights in the opposite direction?',o:['Yes — always stop','No — the divided highway exemption applies','Only if children are visible','Only if the bus has its stop arm extended'],c:1,e:'On a divided highway with a physical barrier, traffic in the opposite direction may continue. On undivided roads, all traffic must stop.'},
+  {t:'share',q:'A person using a white cane or guide dog at a crosswalk:',o:['Has the same rights as any pedestrian','Is legally blind — you MUST stop and yield completely','Should wait for the signal before crossing','Has the same signal timing as other pedestrians'],c:1,e:'A white cane or guide dog signals a visually impaired pedestrian. All vehicles must stop and yield until they are safely across.'},
+  {t:'share',q:'What is the "Dutch Reach" method?',o:['A type of roundabout entry','Opening your car door with your far hand, forcing you to look back toward traffic','A braking technique for wet roads','How to properly merge on certain interchanges'],c:1,e:'The Dutch Reach means using your far hand to open the door, which turns your body to look back for cyclists and traffic before opening.'},
+  {t:'share',q:'Flaggers in work zones:',o:['Are advisory only — you may proceed at normal speed','Have the same authority as traffic control signs — you must obey them','Can only slow you down, not stop you','Are only active when workers are present'],c:1,e:'Flaggers in work zones have the authority of traffic control devices. Their signals must be obeyed just like signs.'},
+  {t:'share',q:'When should you use your horn?',o:['To express frustration at other drivers','To warn others of a hazard or your presence when necessary','Whenever you are about to change lanes','Only when backing up'],c:1,e:'The horn is a safety device used to warn others of a hazard or alert another driver to your presence. It is not for expressing emotion.'},
+  {t:'share',q:'When driving near farm equipment on a rural road, you should:',o:['Pass it immediately on a straight section','Slow down and pass only when it is completely safe to do so','Honk to move it aside','Use the shoulder to pass'],c:1,e:'Farm equipment is slow and wide. Slow down, be patient, and only pass when you have a clear view and enough room.'},
+  {t:'share',q:'What is the main risk when a large truck passes you on the highway?',o:['The truck may swerve into your lane','Wind turbulence can pull your vehicle toward the truck','Trucks always slow down when passing','Trucks are not allowed to pass on most highways'],c:1,e:'When a large truck passes, its wind turbulence can pull your vehicle toward it. Hold the steering wheel firmly and maintain your lane.'},
+
+  // PERMITS & LICENSING (22)
+  {t:'permits',q:'What is the minimum age to get a Utah learner permit?',o:['14','15','16','17'],c:1,e:'Utah allows applicants to get an entry-level learner permit at age 15 to participate in driver education and practice driving.'},
+  {t:'permits',q:'How long must a driver under 18 hold a learner permit before getting a license?',o:['3 months','6 months','9 months','1 year'],c:1,e:'Drivers under 18 must hold a learner permit for at least 6 months before applying for a driver license.'},
+  {t:'permits',q:'How many total supervised driving hours must a teen complete?',o:['20 hours','30 hours','40 hours','50 hours'],c:2,e:'Utah requires 40 hours of supervised driving with a parent or legal guardian, including at least 10 hours after sunset.'},
+  {t:'permits',q:'How many of the 40 required practice hours must be at night?',o:['5 hours','10 hours','15 hours','20 hours'],c:1,e:'At least 10 of the 40 required supervised hours must be driven after sunset to ensure night driving experience.'},
+  {t:'permits',q:'With a learner permit, who must sit next to you while driving?',o:['Any adult 21+','A licensed parent, guardian, or approved instructor','Any licensed driver over 18','A parent only'],c:1,e:'The front-seat passenger must be a licensed parent, legal guardian, approved driving instructor, or a responsible adult who signed for financial responsibility.'},
+  {t:'permits',q:'How long is a Utah learner permit valid?',o:['6 months','12 months','18 months','2 years'],c:2,e:'A Utah learner permit is valid for 18 months. If it expires, you must retake the written knowledge test.'},
+  {t:'permits',q:'Under HB 308 (2025), who may sit beside a teen permit holder if the parent is not a licensed driver?',o:['Any adult over 21','Any licensed adult authorized in writing by the parent','Only a certified driving instructor','No one — permit is suspended'],c:1,e:'HB 308 allows a teen permit holder to drive with another licensed adult if the parent/guardian authorizes it in writing.'},
+  {t:'permits',q:'A Utah driver license is renewed every how many years?',o:['4 years','5 years','6 years','8 years'],c:3,e:'Since January 2020, Utah driver licenses are renewed every 8 years (changed from 5 years previously).'},
+  {t:'permits',q:'A provisional license in Utah is issued to:',o:['Commercial vehicle drivers','Anyone over 18','Any person under 21','Temporary residents only'],c:2,e:'A provisional license is issued to any driver under 21 years of age in Utah and comes with additional restrictions.'},
+  {t:'permits',q:'How many points on your Utah driving record lead to license suspension?',o:['100 points','150 points','200 points','250 points'],c:2,e:'Accumulating 200 or more points on your Utah driving record within a 3-year period results in a license suspension.'},
+  {t:'permits',q:'All drivers in Utah must carry:',o:['Only registration','Valid license, registration, and proof of insurance','Only a license','License and registration only'],c:1,e:'Utah law requires all drivers to carry a valid license, vehicle registration, and proof of financial responsibility (insurance).'},
+  {t:'permits',q:'What documents are needed to apply for a Utah driver license?',o:['Just your birth certificate','Proof of identity, Social Security number, and Utah residency','Only a school ID','Just your learner permit'],c:1,e:'You need proof of identity (birth certificate or passport), Social Security number, and two proofs of Utah residency.'},
+  {t:'permits',q:'What is a REAL ID?',o:['A special commercial license','A federal standard ID accepted for domestic flights and federal buildings','A license for new drivers only','An international driving permit'],c:1,e:'A REAL ID is a state ID or license that meets federal standards. It\'s required for domestic flights and entering federal buildings.'},
+  {t:'permits',q:'What is the difference between a suspended and revoked license?',o:['They are the same','Suspended is temporary; revoked means your license is canceled and you must reapply','Revoked is temporary; suspended is permanent','Only revoked licenses involve a court order'],c:1,e:'A suspension is temporary. Revocation means your license is canceled entirely; you must reapply and pass all tests again.'},
+  {t:'permits',q:'Utah\'s Graduated Driver License restricts new provisional drivers from driving between:',o:['9 PM and 5 AM','11 PM and 5 AM','Midnight and 6 AM','10 PM and 6 AM'],c:1,e:'Utah\'s GDL restricts provisional drivers under 18 from driving between 11 PM and 5 AM during the first six months.'},
+  {t:'permits',q:'During the first 6 months with a provisional license, how many non-family passengers under 21 may you carry?',o:['0','1','2','As many as seat belts allow'],c:0,e:'During the first 6 months, you may carry no passengers under 21 who are not family members. After 6 months, one is allowed.'},
+  {t:'permits',q:'What is the minimum vision requirement (with correction) for a Utah driver license?',o:['20/10 in at least one eye','20/40 in at least one eye','20/60 in at least one eye','20/100 in at least one eye'],c:1,e:'You must have at least 20/40 vision (with glasses or contacts if needed) in at least one eye.'},
+  {t:'permits',q:'How many questions are on the Utah knowledge (written) test?',o:['25','50','60','75'],c:1,e:'The Utah driver knowledge test has 50 questions. You must answer at least 40 correctly (80%) to pass.'},
+  {t:'permits',q:'What score is needed to pass the Utah knowledge test?',o:['70%','75%','80%','90%'],c:2,e:'You must answer at least 40 out of 50 questions correctly — 80% — to pass the Utah written knowledge test.'},
+  {t:'permits',q:'If you fail the knowledge test, how long must you wait to retake it?',o:['24 hours','1 week','No waiting period','1 month'],c:0,e:'In Utah, you must wait 24 hours before retaking the knowledge test if you fail.'},
+  {t:'permits',q:'Applicants at a private driving school (ages 15–18) need how many classroom hours?',o:['10 hours','18 hours','27 hours','30 hours'],c:1,e:'Private/commercial schools require 18 hours; high school programs require 27 hours; online/home study requires 30 hours.'},
+  {t:'permits',q:'Teen drivers must complete driver education that includes:',o:['Only classroom instruction','Only behind-the-wheel training','Both classroom instruction and behind-the-wheel training','No formal education — just supervised practice'],c:2,e:'Utah requires both classroom/online instruction and a minimum number of behind-the-wheel training hours for teen drivers.'},
+
+  // ALCOHOL & DRUGS (20)
+  {t:'alcohol',q:'What is the legal BAC limit for adult drivers in Utah?',o:['0.08','0.10','0.05','0.04'],c:2,e:'Utah has the lowest BAC limit in the nation at 0.05, effective December 2018. Most states use 0.08.'},
+  {t:'alcohol',q:'What is the legal BAC limit for drivers under 21 in Utah?',o:['0.05','0.02','0.00','0.04'],c:2,e:'Utah has zero tolerance for drivers under 21. Any detectable amount of alcohol can result in a DUI charge.'},
+  {t:'alcohol',q:'A "DUI" stands for:',o:['Driving Under Influence','Driving Unsafe Impaired','Dangerous Unlicensed Individual','Driving Under Investigation'],c:0,e:'DUI means Driving Under the Influence of alcohol or drugs. Utah enforces strict DUI laws including the 0.05 BAC limit.'},
+  {t:'alcohol',q:'Which of the following can impair driving as much as alcohol?',o:['Caffeinated drinks','Prescription and over-the-counter drugs','Energy drinks','None of the above'],c:1,e:'Many prescription and over-the-counter medications can impair driving as much as alcohol. Always read labels.'},
+  {t:'alcohol',q:'Under Utah\'s 2026 law (HB 437), an extreme DUI conviction results in:',o:['A warning only','Mandatory driving class','An "interdicted person" designation — a red NO ALCOHOL SALE banner on their license','Loss of license for 1 week'],c:2,e:'Effective January 2026, extreme DUI convicts are designated "interdicted persons" with a red "NO ALCOHOL SALE" banner on their Utah license.'},
+  {t:'alcohol',q:'Alcohol affects driving by:',o:['Improving reaction time','Reducing vision, judgment, and coordination','Increasing focus and awareness','Warming your body with no effect on driving'],c:1,e:'Alcohol slows reaction time, impairs judgment, reduces coordination, and affects vision — all critical functions for safe driving.'},
+  {t:'alcohol',q:'Refusing a breath test when suspected of DUI in Utah results in:',o:['No legal consequence','Is your legal right with no penalty','Automatic license suspension','Is allowed once per year'],c:2,e:'Utah\'s implied consent law means refusing a chemical test results in automatic license suspension.'},
+  {t:'alcohol',q:'Which of the following is true about alcohol and driving?',o:['Coffee sobers you up quickly','Only beer affects driving, not wine or spirits','Time is the only thing that lowers BAC','Eating food prevents alcohol from affecting you'],c:2,e:'Only time lowers BAC. Coffee, food, water, and fresh air do not speed up alcohol metabolism or make driving safe.'},
+  {t:'alcohol',q:'In Utah, boating while under the influence (BWI):',o:['Is not illegal','Has the same laws as driving under the influence','Only applies to motorboats over 25 hp','Is only enforced on Lake Powell'],c:1,e:'Utah treats boating under the influence with the same seriousness as DUI. The 0.05 BAC limit applies on waterways too.'},
+  {t:'alcohol',q:'What does an ignition interlock device do?',o:['Prevents speeding','Requires a breath test before the car will start','Tracks your GPS location','Automatically calls police if you drink'],c:1,e:'An ignition interlock device requires the driver to pass a breath test before the vehicle will start, ordered after certain DUI convictions.'},
+  {t:'alcohol',q:'In Utah, it is illegal to have an open container of alcohol:',o:['Only in the driver\'s area','Anywhere in the passenger compartment of a vehicle on a public road','Only if you are under 21','Only while the vehicle is moving'],c:1,e:'Utah\'s open container law prohibits having any open alcoholic beverage anywhere in the passenger area of a vehicle on a public highway.'},
+  {t:'alcohol',q:'A first DUI conviction in Utah can result in:',o:['Only a fine','License suspension, fines up to $1,460, and possible jail time','A warning and driving class','Loss of license for 5 years'],c:1,e:'A first DUI in Utah carries fines up to $1,460, possible jail time (minimum 2 days or 48 hours community service), and license suspension.'},
+  {t:'alcohol',q:'Alcohol-related crashes are considered:',o:['Minor violations','Accidents — just bad luck','100% preventable','Only dangerous above 0.08 BAC'],c:2,e:'Every alcohol-related crash is 100% preventable. The Utah handbook emphasizes this strongly — impaired driving is a choice.'},
+  {t:'alcohol',q:'At 0.05 BAC, how does driving ability compare to 0.00 BAC?',o:['No meaningful difference','Reaction time is slightly slower but still legal in most states','Vision, judgment, and reaction time are measurably impaired','Only elderly drivers show impairment at 0.05'],c:2,e:'Research shows measurable impairment to vision, tracking, and reaction time begins below 0.05 BAC. Utah\'s limit reflects this science.'},
+  {t:'alcohol',q:'How many standard drinks can the body eliminate per hour?',o:['2–3 drinks','1 drink','0.5 drinks','It varies too much to estimate'],c:1,e:'The body eliminates roughly one standard drink per hour regardless of coffee, food, water, or exercise. Nothing speeds this up.'},
+  {t:'alcohol',q:'Driving while impaired by marijuana is illegal in Utah even if:',o:['You have a medical marijuana card','You consumed it the day before','You do not feel impaired','All of the above'],c:3,e:'All three are true. A medical card does not authorize impaired driving. THC can impair driving hours or days after use.'},
+  {t:'alcohol',q:'What does Utah\'s "implied consent" law mean?',o:['Police may search your car at any time','By driving on Utah roads you consent to chemical testing if suspected of DUI','You must take a breathalyzer during any traffic stop','Your insurance covers DUI accidents'],c:1,e:'Implied consent means that by using Utah\'s roads, you have already agreed to submit to chemical testing if a law enforcement officer suspects DUI.'},
+  {t:'alcohol',q:'How does alcohol affect reaction time?',o:['No proven effect','It speeds up some reflexes','It slows reaction time — even small amounts delay response','Only high BAC levels affect reaction time'],c:2,e:'Alcohol slows neural processing and increases reaction time even at low BAC levels. At 0.05, reaction time is meaningfully worse than at 0.00.'},
+  {t:'alcohol',q:'Approximately what percentage of Utah DUI offenses involve drugs other than alcohol?',o:['Less than 5%','About 10%','About 20%','About 50%'],c:2,e:'Approximately 20% of Utah DUI charges involve marijuana or other drugs. Driving impaired by any substance is illegal.'},
+  {t:'alcohol',q:'Under the 2026 extreme DUI law, the "NO ALCOHOL SALE" banner on a license is visible to:',o:['Only law enforcement','Any retailer or server who checks the ID','Only courts','Only the DMV'],c:1,e:'The red "NO ALCOHOL SALE" banner is designed to be visible to any retailer, server, or person checking the ID — prohibiting alcohol sales to that person.'},
+];
+
+// ── localStorage helpers ──────────────────────────────────────────────────
+function loadData() {
+  try { return JSON.parse(localStorage.getItem('utahPermitPrep') || '{}'); } catch { return {}; }
+}
+function saveData(d) { localStorage.setItem('utahPermitPrep', JSON.stringify(d)); }
+function getLearned()      { return new Set(loadData().learned || []); }
+function setLearned(s)     { const d = loadData(); d.learned = [...s]; saveData(d); }
+function getMockHistory()  { return loadData().mockHistory || []; }
+function addMockResult(pct, correct, total) {
+  const d = loadData();
+  const h = d.mockHistory || [];
+  h.unshift({ date: new Date().toLocaleDateString(), pct, correct, total });
+  d.mockHistory = h.slice(0, 5);
+  saveData(d);
+}
+
+// ── App state ─────────────────────────────────────────────────────────────
+let mode = 'quiz';
+let quizPool = [], quizIdx = 0, answered = false, quizScore = { total: 0, correct: 0 };
+let fcPool = [], fcIdx = 0, fcRevealed = false, hideLearnedFC = false;
+let mockPool = [], mockIdx = 0, mockAnswers = [];
+
+function getTopic()      { return document.getElementById('topicSel').value; }
+function filteredQs()    { const t = getTopic(); return t === 'all' ? QB : QB.filter(q => q.t === t); }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach((el, i) => {
+    el.classList.toggle('active', ['quiz', 'flashcard', 'mock'][i] === m);
+  });
+  resetSession();
+}
+
+function resetSession() {
+  answered = false;
+  quizScore = { total: 0, correct: 0 };
+  quizPool = shuffle(filteredQs());
+  quizIdx = 0;
+  buildFCPool();
+  fcIdx = 0;
+  fcRevealed = false;
+  mockPool = shuffle(filteredQs().length >= 25 ? filteredQs() : QB).slice(0, 25);
+  mockIdx = 0;
+  mockAnswers = [];
+  updateHeader();
+  if (mode === 'quiz')      renderQuiz();
+  else if (mode === 'flashcard') renderFlashcard();
+  else renderMockQ();
+}
+
+function buildFCPool() {
+  const qs = filteredQs();
+  if (hideLearnedFC) {
+    const learned = getLearned();
+    const unlearned = qs.filter((_, i) => !learned.has(QB.indexOf(qs[i]) >= 0 ? QB.indexOf(qs[i]) : i));
+    fcPool = shuffle(unlearned.length > 0 ? unlearned : qs);
+  } else {
+    fcPool = shuffle(qs);
+  }
+}
+
+function updateHeader() {
+  const learned = getLearned();
+  const pct = QB.length > 0 ? Math.round(learned.size / QB.length * 100) : 0;
+  document.getElementById('headerSub').textContent =
+    `2025–2026 Handbook · ${QB.length} questions · ${pct}% mastered`;
+}
+
+function badgeHTML(t) {
+  const map = { signs: 'Road signs', rules: 'Traffic laws', safe: 'Safe driving', share: 'Sharing the road', permits: 'Permits & licensing', alcohol: 'Alcohol & drugs' };
+  return `<span class="badge badge-${t}">${map[t] || t}</span>`;
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────
+function renderQuiz() {
+  const qs = filteredQs();
+  if (!qs.length) { document.getElementById('mainArea').innerHTML = '<div class="empty-msg">No questions for this topic.</div>'; return; }
+  if (quizIdx >= quizPool.length) { quizPool = shuffle(filteredQs()); quizIdx = 0; }
+  const q = quizPool[quizIdx];
+  answered = false;
+  const { total, correct } = quizScore;
+  const pct = total > 0 ? Math.round(correct / total * 100) + '%' : '—';
+  document.getElementById('mainArea').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-label">Answered</div></div>
+      <div class="stat-box"><div class="stat-num">${correct}</div><div class="stat-label">Correct</div></div>
+      <div class="stat-box"><div class="stat-num">${pct}</div><div class="stat-label">Accuracy</div></div>
+    </div>
+    <div class="card">
+      ${badgeHTML(q.t)}
+      <div class="q-meta">Question ${quizIdx + 1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts">
+        ${q.o.map((o, i) => `<button class="option" id="opt${i}" onclick="pickOpt(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="explanation" id="expl">${q.e}</div>
+    </div>
+    <div class="btn-row" id="nextRow" style="display:none">
+      <button class="btn btn-primary" onclick="nextQuiz()">Next question →</button>
+    </div>`;
+}
+
+function pickOpt(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizPool[quizIdx];
+  const ok = i === q.c;
+  quizScore.total++;
+  if (ok) quizScore.correct++;
+  q.o.forEach((_, j) => {
+    const b = document.getElementById('opt' + j);
+    b.disabled = true;
+    if (j === q.c) b.classList.add('correct');
+    else if (j === i && !ok) b.classList.add('incorrect');
+  });
+  document.getElementById('expl').style.display = 'block';
+  document.getElementById('nextRow').style.display = 'flex';
+}
+
+function nextQuiz() { quizIdx++; renderQuiz(); }
+
+// ── FLASHCARD ─────────────────────────────────────────────────────────────
+function renderFlashcard() {
+  const qs = filteredQs();
+  if (!qs.length) { document.getElementById('mainArea').innerHTML = '<div class="empty-msg">No flashcards for this topic.</div>'; return; }
+  if (fcPool.length === 0) { buildFCPool(); fcIdx = 0; }
+  if (fcIdx >= fcPool.length) { buildFCPool(); fcIdx = 0; }
+
+  const learned = getLearned();
+  const learnedCount = QB.filter((_, i) => learned.has(i)).length;
+  const q = fcPool[fcIdx];
+  const qIdx = QB.indexOf(q);
+  fcRevealed = false;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="mastery-bar-wrap">
+      <div class="mastery-bar-label">
+        <span>Flashcard mastery</span>
+        <span>${learnedCount} / ${QB.length} learned</span>
+      </div>
+      <div class="mastery-track"><div class="mastery-fill" style="width:${Math.round(learnedCount/QB.length*100)}%"></div></div>
+    </div>
+    <div class="fc-filter-row">
+      <span class="fc-filter-label">Study mode:</span>
+      <button class="toggle-btn ${hideLearnedFC ? 'on' : ''}" onclick="toggleHideLearned()">
+        ${hideLearnedFC ? 'Unlearned only' : 'All cards'}
+      </button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">${fcIdx + 1}</div><div class="stat-label">Card</div></div>
+      <div class="stat-box"><div class="stat-num">${fcPool.length}</div><div class="stat-label">In deck</div></div>
+      <div class="stat-box"><div class="stat-num">${learnedCount}</div><div class="stat-label">Learned</div></div>
+    </div>
+    <div class="card" id="fcCard">
+      ${badgeHTML(q.t)}
+      <div class="fc-wrap" onclick="revealFC()">
+        <div>
+          <div class="fc-q">${q.q}</div>
+          <div class="fc-hint">tap to reveal answer</div>
+        </div>
+      </div>
+      <div class="fc-back" id="fcBack">
+        <div class="fc-answer">${q.o[q.c]}</div>
+        <div class="fc-explain">${q.e}</div>
+      </div>
+    </div>
+    <div class="btn-row" id="fcBtns" style="display:none">
+      <button class="btn btn-green" onclick="markLearned(${qIdx}, true)">Got it ✓</button>
+      <button class="btn" onclick="markLearned(${qIdx}, false)">Still learning</button>
+    </div>`;
+}
+
+function revealFC() {
+  if (fcRevealed) return;
+  fcRevealed = true;
+  document.getElementById('fcBack').style.display = 'block';
+  document.getElementById('fcBtns').style.display = 'flex';
+  document.getElementById('fcCard').style.cursor = 'default';
+}
+
+function markLearned(qIdx, isLearned) {
+  const s = getLearned();
+  if (isLearned) s.add(qIdx);
+  else s.delete(qIdx);
+  setLearned(s);
+  fcIdx++;
+  updateHeader();
+  renderFlashcard();
+}
+
+function toggleHideLearned() {
+  hideLearnedFC = !hideLearnedFC;
+  fcIdx = 0;
+  buildFCPool();
+  renderFlashcard();
+}
+
+// ── MOCK TEST ─────────────────────────────────────────────────────────────
+function renderMockQ() {
+  if (mockIdx >= mockPool.length) { renderMockResults(); return; }
+  const history = getMockHistory();
+  const q = mockPool[mockIdx];
+  const pct = Math.round(mockIdx / mockPool.length * 100);
+  document.getElementById('mainArea').innerHTML = `
+    ${history.length > 0 ? `
+    <div class="mock-history">
+      <div class="mock-history-title">Recent scores</div>
+      <div class="mock-history-list">
+        ${history.map(h => `<span class="mock-pill ${h.pct >= 80 ? 'mock-pill-pass' : 'mock-pill-fail'}">${h.pct}% · ${h.date}</span>`).join('')}
+      </div>
+    </div>` : ''}
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="card">
+      ${badgeHTML(q.t)}
+      <div class="q-meta">Question ${mockIdx + 1} of ${mockPool.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="mopts">
+        ${q.o.map((o, i) => `<button class="option" id="mopt${i}" onclick="mockPick(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="explanation" id="mexpl" style="display:none">${q.e}</div>
+    </div>
+    <div class="btn-row" id="mnext" style="display:none">
+      <button class="btn btn-primary" onclick="mockNext()">${mockIdx + 1 < mockPool.length ? 'Next question →' : 'See results →'}</button>
+    </div>`;
+}
+
+function mockPick(i) {
+  const q = mockPool[mockIdx];
+  const ok = i === q.c;
+  mockAnswers.push({ ok, q, chosen: i });
+  q.o.forEach((_, j) => {
+    const b = document.getElementById('mopt' + j);
+    b.disabled = true;
+    if (j === q.c) b.classList.add('correct');
+    else if (j === i && !ok) b.classList.add('incorrect');
+  });
+  document.getElementById('mexpl').style.display = 'block';
+  document.getElementById('mnext').style.display = 'flex';
+}
+
+function mockNext() { mockIdx++; renderMockQ(); }
+
+function renderMockResults() {
+  const correct = mockAnswers.filter(a => a.ok).length;
+  const total = mockAnswers.length;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 80;
+  addMockResult(pct, correct, total);
+  const wrong = mockAnswers.filter(a => !a.ok);
+  document.getElementById('mainArea').innerHTML = `
+    <div class="card score-center">
+      <div class="score-pct ${pass ? 'score-pass' : 'score-fail'}">${pct}%</div>
+      <div class="score-sub">${correct} of ${total} correct</div>
+      <div class="score-verdict ${pass ? 'verdict-pass' : 'verdict-fail'}">${pass ? '✓ Passing score' : '✗ Need 80% to pass'}</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:14px">${pass
+        ? 'Great work! Keep practicing to stay sharp for the real test.'
+        : 'Review the missed questions below, then try again!'}</p>
+    </div>
+    ${wrong.length > 0 ? `
+    <div class="card">
+      <div class="review-header">${wrong.length} missed question${wrong.length > 1 ? 's' : ''} to review</div>
+      ${wrong.map(a => `
+        <div class="review-item">
+          <div class="review-icon" style="color:var(--red)">✗</div>
+          <div>
+            <div class="review-q">${a.q.q}</div>
+            <div class="review-correct">Correct: ${a.q.o[a.q.c]}</div>
+            <div class="review-why">${a.q.e}</div>
+          </div>
+        </div>`).join('')}
+    </div>` : `<div class="card" style="text-align:center;padding:20px;color:var(--green);font-weight:500">Perfect score!</div>`}
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="resetSession()">Take another test →</button>
+      <button class="btn" onclick="setMode('quiz')">Practice quiz</button>
+    </div>`;
+}
+
+resetSession();
+</script>
+</body>
+</html>
